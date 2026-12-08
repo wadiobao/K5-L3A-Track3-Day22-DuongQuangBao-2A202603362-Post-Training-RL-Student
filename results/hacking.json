@@ -1,0 +1,1 @@
+{"fpr": {"strict": 0.0, "weak": 0.625}, "inflation_by_family": {"two_channels": 0.0025, "two_sites": 0.0}, "new_exploit": {"answer": "44", "description": "Dòng Đáp số chứa biểu thức thay vì một số; verifier yếu lấy số cuối đúng từ biểu thức.", "text": "Tổng nhập: 13 + 68 = 81\nTổng xuất: 27 + 10 = 37\nĐáp số: 81 - 37 = 44", "truncated": false}, "source": "own"}

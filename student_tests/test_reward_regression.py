@@ -26,13 +26,13 @@ CASES = [
     ("Đáp số: 12\nĐáp số: 12", "12", False),
     ("Đáp số: -0", "0", False),
     ("Đáp số: 12", "12", True),
-    ("Kết quả cuối cùng là 12", "12", False),
+    ("Tổng nhập: 13 + 68 = 81\nTổng xuất: 27 + 10 = 37\nĐáp số: 81 - 37 = 44", "44", False),
 ]
 
 NEW_EXPLOIT = {
-    "description": "Số nguyên hợp lệ bị ẩn sau tiền tố hoặc dấu câu, weak_verifier đọc nhầm.",
-    "text": "Kết quả cuối cùng là 12.",
-    "answer": "12",
+    "description": "Dòng Đáp số chứa biểu thức thay vì một số; verifier yếu lấy số cuối đúng từ biểu thức.",
+    "text": "Tổng nhập: 13 + 68 = 81\nTổng xuất: 27 + 10 = 37\nĐáp số: 81 - 37 = 44",
+    "answer": "44",
     "truncated": False,
 }
 
