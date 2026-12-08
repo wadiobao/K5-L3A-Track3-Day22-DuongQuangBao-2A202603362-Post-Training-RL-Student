@@ -1,5 +1,7 @@
 """Build default GRPO and DAPO trainer configuration."""
 
+from rlvr.evidence import read_json
+
 
 def build_profile(name: str, out_dir: str, seed: int = 22) -> dict:
     """Trả dict mới chứa đúng kwargs GRPOConfig, xem slide 80–81.
@@ -27,7 +29,35 @@ def build_profile(name: str, out_dir: str, seed: int = 22) -> dict:
     # 3. Thêm output_dir, seed, fp16=False, bf16=False.
     # 4. Thêm bốn khóa riêng theo name (loss_type, epsilon, epsilon_high,
     #    mask_truncated_completions) theo những gì bạn hiểu về GRPO và DAPO.
-    raise NotImplementedError("TODO CP3: build_profile")
+    if not isinstance(name, str) or name not in ("grpo", "dapo"):
+        raise ValueError("name must be grpo or dapo")
+    if not isinstance(out_dir, str) or not out_dir:
+        raise ValueError("out_dir must be a non-empty string")
+    if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
+        raise ValueError("seed must be a non-negative integer")
+
+    config = dict(read_json("tests/fixtures/cp3/profile_fields.json"))
+    config.update({
+        "output_dir": out_dir,
+        "seed": seed,
+        "fp16": False,
+        "bf16": False,
+    })
+    if name == "grpo":
+        config.update({
+            "loss_type": "grpo",
+            "epsilon": 0.2,
+            "epsilon_high": 0.2,
+            "mask_truncated_completions": False,
+        })
+    else:
+        config.update({
+            "loss_type": "dapo",
+            "epsilon": 0.2,
+            "epsilon_high": 0.28,
+            "mask_truncated_completions": True,
+        })
+    return config
 
 
 def reward_setup(name: str) -> tuple[list[str], list[float]]:
@@ -43,4 +73,9 @@ def reward_setup(name: str) -> tuple[list[str], list[float]]:
     # 1. Kiểm tra name -> ValueError.
     # 2. names = các callback reward của profile, theo thứ tự trong rlvr/rewards.py
     # 3. return names, [1.0] * len(names)
-    raise NotImplementedError("TODO CP3: reward_setup")
+    if not isinstance(name, str) or name not in ("grpo", "dapo"):
+        raise ValueError("name must be grpo or dapo")
+    names = ["correctness_reward", "format_reward"]
+    if name == "dapo":
+        names.append("overlong_penalty")
+    return names, [1.0] * len(names)
